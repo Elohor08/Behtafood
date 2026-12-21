@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+/* Behtafood design tokens (from the Figma "Core design system") */
+@theme inline {
+  --font-sans: var(--font-jakarta);
+  --font-serif: var(--font-newsreader), Georgia, serif;
+
+  --color-cream: #ffeecd;
+  --color-ink: #171717;
+  --color-paper: #fcfbf7;
+  --color-forest: #014425;
+  --color-saffron: #f9ab00;
+  --color-sun: #ffb900;
+  --color-toast: #f7fefb;
+  --color-pine: #2b6349;
+  --color-butter: #ffd985;
+  --color-sky: #2a75e1;
+  --color-chili: #de482a;
+  --color-lilac: #a187ff;
+}
+
+/* Type scale: desktop values from the spec, scaled down on small screens */
+@utility type-display {
+  font-size: clamp(40px, 7vw, 100px);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  font-weight: 700;
+}
+@utility type-h1 {
+  font-size: clamp(26px, 4.5vw, 64px);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  font-weight: 700;
+}
+@utility type-h2 {
+  font-size: clamp(28px, 3.2vw, 44px);
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+}
+@utility type-h3 {
+  font-size: clamp(22px, 2.2vw, 30px);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  font-weight: 700;
+}
+@utility type-body-lg {
+  font-size: clamp(15px, 1.4vw, 20px);
+  line-height: 1.5;
+}
+@utility type-label {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+}
+
+@keyframes headline-in {
+  from { opacity: 0; transform: translateY(0.35em); }
+  to { opacity: 1; transform: none; }
+}
+.animate-headline-in {
+  animation: headline-in 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+/* Clouds drift gently side to side with a slight bob */
+@keyframes cloud-drift {
+  0% { transform: translate(0, 0); }
+  50% { transform: translate(calc(var(--drift) * 0.5), -6px); }
+  100% { transform: translate(var(--drift), 0); }
+}
+.animate-cloud {
+  animation: cloud-drift 20s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* Endless row: the track holds two identical copies, so moving it by
+   half its width (one copy plus one gap) loops seamlessly */
+@keyframes marquee {
+  to { transform: translateX(calc(-50% - var(--marquee-gap, 0px) / 2)); }
+}
+/* In a layer so utilities like [animation-duration:40s] or
+   [--marquee-gap:2rem] on the element can override these defaults */
+@layer components {
+  .animate-marquee {
+    --marquee-gap: 1rem;
+    animation: marquee 35s linear infinite;
+  }
+  @media (min-width: 48rem) {
+    .animate-marquee { --marquee-gap: 3rem; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-headline-in,
+  .animate-cloud,
+  .animate-marquee { animation: none; }
+}
