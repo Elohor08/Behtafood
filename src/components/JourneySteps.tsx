@@ -65,13 +65,13 @@ function Photo({ step, className = "", sizes }: { step: Step; className?: string
 export function JourneySteps() {
   return (
     <section id="download" aria-labelledby="whats-on-heading" className="scroll-mt-4">
-      {/* Intro: a saffron card on mobile, plain on desktop */}
-      <div className="mx-4 mb-4 rounded-2xl bg-saffron px-5 py-8 text-center md:mx-0 md:mb-0 md:rounded-none md:bg-transparent md:px-6 md:pb-36 md:pt-44">
-        <h2 id="whats-on-heading" className="type-h2 md:type-h1">
+      {/* Intro */}
+      <div className="px-4 pb-12 text-center md:px-6 md:pb-36 md:pt-44">
+        <h2 id="whats-on-heading" className="type-h1 mx-auto max-w-[9ch] text-[40px] md:max-w-none md:text-[clamp(26px,4.5vw,64px)]">
           What&apos;s on Behtafood?
         </h2>
         <p className="type-body-lg mt-3 md:mt-5 md:text-[30px]">You need it? We bring it!</p>
-        <div className="mx-auto mt-6 flex max-w-xs flex-col gap-3 md:mt-12 md:max-w-none md:flex-row md:justify-center">
+        <div className="mx-auto mt-8 flex max-w-[480px] flex-col gap-4 md:mt-12 md:max-w-none md:flex-row md:justify-center">
           <StoreButton store="google" />
           <StoreButton store="apple" />
         </div>

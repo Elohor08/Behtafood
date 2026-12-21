@@ -26,10 +26,36 @@ const cards: Card[] = [
 ];
 
 const toasts = [
-  { title: "Order Confirmed!", emoji: "🎉", body: "Your food is officially on the way to your belly.", x: 172, xm: 300, y: 654 },
-  { title: "Rider Is Coming", emoji: "🛵", body: "Your food has left the kitchen. Stay ready!", x: 815, xm: 690, y: 541 },
-  { title: "Omo, E Don Reach!", emoji: "😂", body: "Your food is at your door. No forming, go collect am!", x: 855, xm: 690, y: 755 },
+  { title: "Order Confirmed!", emoji: "🎉", body: "Your food is officially on the way to your belly.", x: 172, y: 654, mx: 8, my: 74 },
+  { title: "Rider Is Coming", emoji: "🛵", body: "Your food has left the kitchen. Stay ready!", x: 815, y: 541, mx: 55, my: 24 },
+  { title: "Omo, E Don Reach!", emoji: "😂", body: "Your food is at your door. No forming, go collect am!", x: 855, y: 755, mx: 57, my: 86 },
 ];
+
+/* Mobile toasts are sized from the 390px mobile frame, where a toast is about 42% of the screen wide. */
+const m = (px: number) => `${((px * 42) / 450).toFixed(4)}cqw`;
+
+function Toast({ t, u, style }: { t: (typeof toasts)[number]; u: (px: number) => string; style: React.CSSProperties }) {
+  return (
+    <div
+      className="absolute flex items-center bg-toast shadow-[0_8px_30px_rgba(0,0,0,0.04)]"
+      style={{ ...style, width: u(450), padding: u(20), gap: u(20), borderRadius: u(6) }}
+    >
+      <AppIcon tile="bg-sun" className="shrink-0 rounded-[10%]" mark="#014425" style={{ width: u(92), height: u(92) }} />
+      <div className="min-w-0" style={{ fontSize: u(18), lineHeight: 1.4 }}>
+        <p className="flex items-baseline font-bold" style={{ gap: u(12) }}>
+          <span>
+            {t.title}
+            <span aria-hidden="true"> {t.emoji}</span>
+          </span>
+          <span className="font-normal text-ink/60" style={{ fontSize: u(13) }}>
+            Now
+          </span>
+        </p>
+        <p style={{ marginTop: u(4) }}>{t.body}</p>
+      </div>
+    </div>
+  );
+}
 
 function Cloud({ x, y, w, flip = false }: { x: number; y: number; w: number; flip?: boolean }) {
   // Each cloud drifts by a different distance and speed (seeded by its position)
@@ -115,14 +141,30 @@ export function Hero() {
         </div>
       </div>
 
-      {/* stage: food cards, woman, notifications */}
-      <div className="relative mt-6 overflow-hidden md:mt-8">
-        <div className="@container relative -ml-[35%] w-[170%] md:ml-0 md:w-full">
+      {/* mobile stage: the woman on cream with the notifications over her */}
+      <div className="@container relative mx-auto mt-4 max-w-[480px] md:hidden">
+        <Image
+          src="/images/hero/woman-mobile.png"
+          alt="Smiling woman ordering food on her phone"
+          width={618}
+          height={674}
+          priority
+          sizes="(max-width: 480px) 100vw, 480px"
+          className="block h-auto w-full"
+        />
+        {toasts.map((t) => (
+          <Toast key={t.title} t={t} u={m} style={{ left: `${t.mx}%`, top: `${t.my}%` }} />
+        ))}
+      </div>
+
+      {/* desktop stage: food cards, woman, notifications */}
+      <div className="relative mt-8 hidden overflow-hidden md:block">
+        <div className="@container relative w-full">
           <div className="relative mx-auto aspect-[1440/1025] w-full max-w-[1440px]">
             {cards.map((c) => (
               <div
                 key={c.img}
-                className="absolute hidden md:block"
+                className="absolute"
                 style={{
                   left: d(c.x),
                   top: d(c.y),
@@ -158,35 +200,7 @@ export function Hero() {
             />
 
             {toasts.map((t) => (
-              <div
-                key={t.title}
-                className="absolute left-[var(--xm)] flex items-center bg-toast shadow-[0_8px_30px_rgba(0,0,0,0.04)] md:left-[var(--x)]"
-                style={
-                  {
-                    "--x": d(t.x),
-                    "--xm": d(t.xm),
-                    top: d(t.y),
-                    width: d(450),
-                    padding: d(20),
-                    gap: d(20),
-                    borderRadius: d(6),
-                  } as React.CSSProperties
-                }
-              >
-                <AppIcon tile="bg-sun" className="rounded-[10%]" mark="#014425" style={{ width: d(92), height: d(92) }} />
-                <div className="min-w-0" style={{ fontSize: d(18), lineHeight: 1.4 }}>
-                  <p className="flex items-baseline font-bold" style={{ gap: d(12) }}>
-                    <span>
-                      {t.title}
-                      <span aria-hidden="true"> {t.emoji}</span>
-                    </span>
-                    <span className="font-normal text-ink/60" style={{ fontSize: d(13) }}>
-                      Now
-                    </span>
-                  </p>
-                  <p style={{ marginTop: d(4) }}>{t.body}</p>
-                </div>
-              </div>
+              <Toast key={t.title} t={t} u={d} style={{ left: d(t.x), top: d(t.y) }} />
             ))}
           </div>
         </div>

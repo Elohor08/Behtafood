@@ -27,7 +27,7 @@ export function StoreButton({ store }: { store: Store }) {
       href={storeHref(store)}
       target="_blank"
       rel="noopener noreferrer"
-      className="flex items-center justify-center gap-2.5 rounded-md bg-forest px-5 py-3 text-sm font-medium text-white transition hover:bg-[#02603a] md:h-[84px] md:min-w-[356px] md:gap-3 md:rounded-lg md:text-[19px]"
+      className="flex items-center justify-center gap-2.5 h-[60px] rounded-md bg-forest px-5 text-base font-medium text-white transition hover:bg-[#02603a] md:h-[84px] md:min-w-[356px] md:gap-3 md:rounded-lg md:text-[19px]"
     >
       <StoreIcon store={store} className="h-5 w-5 md:h-7 md:w-7" />
       {storeLabel(store)}

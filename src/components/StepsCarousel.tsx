@@ -100,7 +100,7 @@ export function StepsCarousel() {
         </div>
 
         {/* controls */}
-        <div className="flex items-center justify-between px-5 pb-6 pt-4 md:px-12 md:pb-14 md:pt-0">
+        <div className="flex items-center justify-center px-5 pb-6 pt-4 md:justify-between md:px-12 md:pb-14 md:pt-0">
           <div className="flex gap-1.5 md:gap-3">
             {slides.map((s, i) => {
               const on = i === active;
@@ -149,6 +149,26 @@ export function StepsCarousel() {
             ))}
           </div>
         </div>
+      </div>
+
+      {/* mobile arrows sit under the card */}
+      <div className="mt-8 flex justify-center gap-4 md:hidden">
+        {[
+          { label: "Previous step", dir: -1, d: "M15 5l-7 7 7 7" },
+          { label: "Next step", dir: 1, d: "M9 5l7 7-7 7" },
+        ].map((b) => (
+          <button
+            key={b.label}
+            type="button"
+            onClick={() => go(active + b.dir)}
+            aria-label={b.label}
+            className="grid h-[60px] w-[60px] place-items-center rounded-full bg-black text-white transition active:scale-95"
+          >
+            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2.5} aria-hidden="true">
+              <path d={b.d} />
+            </svg>
+          </button>
+        ))}
       </div>
     </section>
   );
